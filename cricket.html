@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cricket.css">
+    <title>Digital AI Hand Cricket</title>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="game-container">
+
+        <div class="header">
+            <div class="header-eyebrow">Digital</div>
+            <h1>Hand <span>Cricket</span></h1>
+        </div>
+
+        <div class="scoreboard">
+            <div>
+                <div class="score-main" id="scr">0</div>
+                <div class="score-label">Runs</div>
+            </div>
+            <div class="balls-info">
+                <div class="balls-num" id="balls-played">0</div>
+                <div class="score-label">Balls</div>
+            </div>
+        </div>
+
+        <div id="game-status" class="game-status">🏏 Ready to bat — press Start Game</div>
+
+        <div class="body">
+
+            <div id="last-ball" class="last-ball" style="display:none;">
+                <div class="last-ball-label">Last Ball</div>
+                <div class="shots-row">
+                    <div class="shot-box">
+                        <div class="shot-box-label">You</div>
+                        <div class="shot-box-num" id="your-shot">—</div>
+                    </div>
+                    <div class="shot-vs">VS</div>
+                    <div class="shot-box">
+                        <div class="shot-box-label">Bowler</div>
+                        <div class="shot-box-num" id="ai-ball">—</div>
+                    </div>
+                </div>
+                <p class="result-text" id="ball-result"></p>
+            </div>
+
+            <div id="game-area">
+                <div class="input-group">
+                    <label class="input-label" for="ch_num">Your shot (0–6)</label>
+                    <div class="input-row">
+                        <input id="ch_num" type="number" min="0" max="6" placeholder="—" disabled>
+                        <div class="button-group">
+                            <button id="bat-btn" onclick="startGame()">Start Game</button>
+                            <button id="play-btn" onclick="playBall()" style="display:none;">Bowl!</button>
+                        </div>
+                    </div>
+                    <div class="hints" id="hints" style="display:none;">
+                        <button class="hint" type="button" onclick="setShot(0)">0</button>
+                        <button class="hint" type="button" onclick="setShot(1)">1</button>
+                        <button class="hint" type="button" onclick="setShot(2)">2</button>
+                        <button class="hint" type="button" onclick="setShot(3)">3</button>
+                        <button class="hint" type="button" onclick="setShot(4)">4</button>
+                        <button class="hint" type="button" onclick="setShot(5)">5</button>
+                        <button class="hint" type="button" onclick="setShot(6)">6</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-over" class="game-over" style="display:none;">
+                <div class="game-over-icon">🏏</div>
+                <h2>Innings Over</h2>
+                <p id="final-score"></p>
+                <div class="game-over-stats">
+                    <div class="stat-box">
+                        <div class="stat-num" id="final-runs">0</div>
+                        <div class="stat-label">Runs</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="final-balls-stat">0</div>
+                        <div class="stat-label">Balls</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="final-sr">0</div>
+                        <div class="stat-label">Strike Rate</div>
+                    </div>
+                </div>
+                <button onclick="resetGame()">New Innings</button>
+            </div>
+
+            <div class="details-section">
+                <button class="btn-ghost" onclick="toggleDetails()">📊 Match Details</button>
+                <div id="details-box" class="details-box"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="cricket.js"></script>
+</body>
+</html>
